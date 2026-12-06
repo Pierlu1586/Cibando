@@ -29,6 +29,9 @@ import { RegistrationComponent } from './components/user/registration/registrati
 import { registerLocaleData } from '@angular/common';
 import localeIt from '@angular/common/locales/it';
 import { CreateRecipeComponent } from './components/recipes/create-recipe/create-recipe.component';
+import { LoginComponent } from './components/user/login/login.component';
+import { ProfileComponent } from './components/user/profile/profile.component';
+
 
 
 registerLocaleData(localeIt);
@@ -48,6 +51,8 @@ registerLocaleData(localeIt);
     RecipesListComponent,
     RegistrationComponent,
     CreateRecipeComponent,
+    LoginComponent,
+    ProfileComponent,
   ],
   imports: [
     BrowserModule,

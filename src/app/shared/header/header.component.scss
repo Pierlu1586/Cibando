@@ -1,4 +1,11 @@
+@import "../../../styles/colori.scss";
+
 .nav-link{
   display: flex;
   gap:5px;
+}
+
+.greetingsUser{
+  color: $secondary-color-4;
+  padding:8px;
 }

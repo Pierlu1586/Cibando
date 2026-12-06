@@ -1,0 +1,25 @@
+<form #form="ngForm" (ngSubmit)="onSubmit(form.value)">
+<div class="form-outline mb-4">
+  <label class="form-label" for="email">Email</label>
+  <input type="email" name="email" class="form-control" placeholder="Inserisci la tua mail" ngModel>
+</div>
+
+
+<div class="form-outline mb-4">
+  <label class="form-label" for="password">Password</label>
+  <p-password name="password" class="form-control" placeholder="Inserisci la tua password" ngModel [toggleMask]="true" [feedback]="false"></p-password>
+</div>
+
+<button type="submit" class="btn btn-primary">Accedi</button>
+
+<div class="alert" *ngIf="loginError">
+  {{loginError}}
+</div>
+
+</form>
+
+<div>
+  Se ancora non sei registrato, <a routerLink="/registrazione">clicca qui</a> per registrarti.
+</div>
+
+<p-toast position="top-right"></p-toast>

@@ -244,15 +244,6 @@
       "published": true
     },
     {
-      "id": "28",
-      "title": "Strudel di Mele",
-      "description": "Dolce con mele, uvetta e cannella avvolto in pasta sottile.",
-      "image": "https://images.unsplash.com/photo-1568571780765-9276ac8b75a2",
-      "difficulty": 3,
-      "date": "2026-03-16",
-      "published": true
-    },
-    {
       "id": "29",
       "title": "Insalata Caprese",
       "description": "Pomodoro, mozzarella di bufala e basilico fresco.",
@@ -271,6 +262,15 @@
       "published": false
     }
   ],
-  "users": [],
+  "users": [
+    {
+      "email": "pape@test.it",
+      "password": "$2a$10$dqSBmXNC8EHOEut.Ma3yre7z2hopMvgbB8qS8myh9H.OUac8HuEEm",
+      "name": "Pape",
+      "surname": "Rino",
+      "serviceTerms": true,
+      "id": "vZ-e62Y"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }

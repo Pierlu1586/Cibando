@@ -12,13 +12,9 @@
     <h5 class="card-title">{{ recipe.title }}</h5>
     <p class="card-text">{{ recipe.description }}</p>
     <div class="button-container">
-    <a
-      class="btn btn-color-custom"
-      routerLink="dettaglio/{{ recipe.title }}/{{ recipe.id }}"
-      >Visualizza</a
-    >
+    <a class="btn btn-color-custom" routerLink="dettaglio/{{ recipe.title }}/{{ recipe.id }}">Visualizza</a>
 
-    <button *ngIf="erasable" type="button" class="btn btn-danger delete-btn" (click)="open(recipe.id, recipe.title)">
+    <button *ngIf="role === 'admin'" type="button" class="btn btn-danger delete-btn" (click)="open(recipe.id, recipe.title)">
       <span class="material-symbols-outlined">delete</span>
     </button>
     </div>

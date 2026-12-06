@@ -8,7 +8,8 @@ import { RecipesListComponent } from './components/recipes/recipes-list/recipes-
 import { RegistrationComponent } from './components/user/registration/registration.component';
 import { NotFoundComponent } from './components/not-found/not-found.component';
 import { CreateRecipeComponent } from './components/recipes/create-recipe/create-recipe.component';
-
+import { LoginComponent } from './components/user/login/login.component';
+import { ProfileComponent } from './components/user/profile/profile.component';
 
 const routes: Routes = [
   { path:'', redirectTo:'home', pathMatch: 'full'},
@@ -20,6 +21,8 @@ const routes: Routes = [
   { path: 'aggiungi_ricetta', component: CreateRecipeComponent},
   { path: 'registrazione', component: RegistrationComponent},
   //{path:'contatti', component: ContactsComponent}
+  { path: 'login', component: LoginComponent},
+  { path: 'profilo', component:ProfileComponent},
   { path:'**', component: NotFoundComponent}
 ];
 

@@ -1,10 +1,28 @@
-import { Component } from '@angular/core';
+import { Component, DoCheck } from '@angular/core';
+import { AuthService } from 'src/app/services/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss']
 })
-export class HeaderComponent {
+export class HeaderComponent implements DoCheck {
+
+  user: any;
+
+  constructor(public authService: AuthService, private router: Router){}
+
+  ngDoCheck(): void {
+    if(JSON.parse(localStorage.getItem('user')) !== null ){
+      this.user = JSON.parse(localStorage.getItem('user'));
+      console.log('UTENTE: ', this.user);
+    }
+  }
+
+  logout(){
+    this.authService.logout();
+    this.router.navigate(['/home']);
+  }
 
 }

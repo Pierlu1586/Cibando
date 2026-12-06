@@ -18,7 +18,7 @@ export class RegistrationComponent {
     name: new FormControl('', Validators.required),
     surname: new FormControl('', Validators.required),
     email: new FormControl('', [Validators.required, Validators.email]),
-    password: new FormControl('', [Validators.required, Validators.pattern('^(?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*[^\w\d\s:])([^\s]){8,16}$')]),
+    password: new FormControl('', [Validators.required, Validators.pattern(/^(?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*[^\w\d\s:])\S{8,16}$/)]),
     confirmPassword: new FormControl('', Validators.required),
     serviceTerms: new FormControl(false, Validators.requiredTrue)
   },
@@ -28,13 +28,15 @@ export class RegistrationComponent {
   constructor(private router: Router, private userService: UserService){}
 
   onSubmit() {
-    console.log('Registration form REACTIVE FORM: ', this.form);
+    console.log('Registration form REACTIVE FORM: ', this.form.value);
 
     const user = {nome: this.form.value.name, email: this.form.value.email};
 
     this.userService.datiUtente.next(user);
 
     console.log('ABOUT TO CALL insertUser');
+
+    //const userToBE = {}
 
     this.userService.insertUser(this.form.value).subscribe({
       next: (res) => {console.log('A',res);

@@ -23,8 +23,11 @@
         <a class="nav-link" routerLink="home"><span class="material-symbols-outlined">home</span> Home</a>
         <a class="nav-link" routerLink="ricette"><span class="material-symbols-outlined">fork_spoon</span>Ricette</a>
         <a class="nav-link"><span class="material-symbols-outlined">mail</span> Contatti</a>
-        <a class="nav-link" routerLink="registrazione"><span class="material-symbols-outlined">account_circle</span> Registrazione</a>
-        <a class="nav-link" routerLink="aggiungi_ricetta"><span class="material-symbols-outlined">chef_hat</span> Aggiungi una ricetta</a>
+        <a *ngIf="authService.isLogged()" class="nav-link" routerLink="aggiungi_ricetta"><span class="material-symbols-outlined">chef_hat</span> Aggiungi una ricetta</a>
+        <a *ngIf="!authService.isLogged()" class="nav-link" routerLink="login"><span class="material-symbols-outlined">account_circle</span> Accedi</a>
+        <a *ngIf="authService.isLogged()" class="nav-link" routerLink="profilo"><span class="material-symbols-outlined">account_circle</span> Profilo</a>
+        <span *ngIf="authService.isLogged()" class="greetingsUser">Ciao {{user.name}} {{user.surname}} </span>
+        <a *ngIf="authService.isLogged()" (click)="logout()" class="nav-link"><span class="material-symbols-outlined">logout</span> Esci</a>
       </div>
     </div>
 

@@ -7,13 +7,21 @@ import { HttpClient } from '@angular/common/http';
 })
 export class UserService {
 
-  apiBaseUrl="/api/users"
+  apiBaseUrl="/api"
 
   datiUtente = new BehaviorSubject<any>(null);
+  userRole = new ReplaySubject();
 
   constructor(private http:HttpClient) { }
 
   insertUser(user: any): Observable<any>{
-    return this.http.post<any>(`${this.apiBaseUrl}`,user);
+       const newUser = {
+      name: user.name,
+      surname: user.surname,
+      email: user.email,
+      password: user.password,
+      serviceTerms: user.serviceTerms
+    };
+    return this.http.post<any>(`${this.apiBaseUrl}/register`, newUser);
   }
 }
